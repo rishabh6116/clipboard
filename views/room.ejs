@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ClipBoard - <%= roomId %></title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #8bc6ec 0%, #69a8df 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Poppins", sans-serif;
+      }
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(9px);
+        border-radius: 22px;
+        padding: 14px 70px 34px 42px;
+        box-shadow: 0 16px 44px rgba(75, 107, 251, 0.09),
+          0 2px 12px rgba(75, 107, 251, 0.05);
+        border: 1.5px solid #dbefff;
+        min-width: 80vw;
+        min-height: 50vh;
+        text-align: center;
+        position: relative;
+      }
+      .top-right {
+        position: absolute;
+        top: 30px;
+        right: 70px;
+        z-index: 10;
+      }
+      #shareFileBtn {
+        padding: 10px 12px;
+        border: none;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #4b6bfb 0%, #486fed 100%);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 1.5px 8px rgba(75, 107, 251, 0.08);
+        transition: background 0.16s, transform 0.13s;
+        outline: none;
+        margin: 10px 0px;
+      }
+      #shareFileBtn:hover {
+        background: linear-gradient(135deg, #3248bd 0%, #3051d2 100%);
+        transform: translateY(-2px) scale(1.04);
+      }
+      h2 {
+        font-size: 25px;
+        font-weight: 600;
+        color: #405ec4;
+        margin-bottom: 24px;
+        letter-spacing: 0.1px;
+      }
+      .controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 19px;
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .center-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      #autoSaveToggleContainer {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      button {
+        padding: 10px 22px;
+        border: none;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #4b6bfb 0%, #486fed 100%);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 1.5px 8px rgba(75, 107, 251, 0.08);
+        transition: background 0.16s, transform 0.13s;
+        outline: none;
+      }
+      button:hover {
+        background: linear-gradient(135deg, #3248bd 0%, #3051d2 100%);
+        transform: translateY(-2px) scale(1.04);
+      }
+      textarea {
+        width: 100%;
+        min-height: 430px;
+        resize: vertical;
+        margin-top: 10px;
+        padding: 18px 16px;
+        font-family: "Poppins", sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        border: 1.5px solid #e6eefc;
+        border-radius: 13px;
+        outline: none;
+        background: #e2e5ebd8;
+        color: #37496f;
+        box-shadow: 0 1.5px 8px rgba(75, 107, 251, 0.06);
+        transition: border 0.2s, box-shadow 0.18s, background 0.19s;
+      }
+      textarea:focus {
+        border-color: #6e8df7;
+        background: #eef3fc;
+        box-shadow: 0 0 6px #6e8df7, 0 1.5px 14px rgba(75, 107, 251, 0.1);
+      }
+
+      /* Toggle Switch */
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 26px;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 26px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        /* background: linear-gradient(135deg, #4b6bfb 0%, #486fed 100%); */
+        background-color: #28a745; /* Green */
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(24px);
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 18px 6px 10px 6px;
+          min-width: 0;
+          width: 97vw;
+        }
+        .top-right {
+          top: 18px;
+          right: 12px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        .controls {
+          gap: 11px;
+        }
+        button,
+        #shareFileBtn {
+          font-size: 14px;
+          padding: 8px 13px;
+        }
+        textarea {
+          font-size: 15px;
+          padding: 11px 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top-right">
+        <button id="shareFileBtn">Share Files &#128193;</button>
+      </div>
+      <h2>Room: <%= roomId %></h2>
+      <div class="controls">
+        <div class="center-buttons">
+          <button id="copyBtn">Copy</button>
+          <button id="shareBtn">Share Link</button>
+        </div>
+        <div id="autoSaveToggleContainer" style="position: absolute; right: 0">
+          <label class="switch">
+            <input type="checkbox" id="autoSaveToggle" />
+            <span class="slider round"></span>
+          </label>
+          <span style="margin-left: 8px">Auto Save</span>
+        </div>
+      </div>
+
+      <textarea id="textArea" placeholder="Type or paste here..."></textarea>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+      const roomId = "<%= roomId %>";
+      const textArea = document.getElementById("textArea");
+      const copyBtn = document.getElementById("copyBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const shareFileBtn = document.getElementById("shareFileBtn");
+      const autoSaveToggle = document.getElementById("autoSaveToggle");
+
+      socket.emit("join-room", roomId);
+
+      // Emit changes
+      textArea.addEventListener("input", () => {
+        socket.emit("text-change", roomId, textArea.value);
+        if (autoSaveToggle.checked) {
+          localStorage.setItem(`clipboard_${roomId}`, textArea.value);
+        }
+      });
+
+      socket.on("text-update", (data) => {
+        const start = textArea.selectionStart;
+        const end = textArea.selectionEnd;
+        textArea.value = data;
+        try {
+          textArea.setSelectionRange(start, end);
+        } catch (e) {}
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(textArea.value || "");
+        alert("Copied to clipboard!");
+      });
+
+      shareBtn.addEventListener("click", () => {
+        const url = location.href;
+        if (navigator.share) {
+          navigator.share({ title: "ClipBoard", url }).catch(() => {});
+        } else {
+          prompt("Share this link:", url);
+        }
+      });
+
+      shareFileBtn.addEventListener("click", () => {
+        alert("File sharing feature coming soon!");
+      });
+
+      // Load toggle state
+      const autoSaveState = localStorage.getItem(`autosave_${roomId}`);
+      if (autoSaveState === "true") {
+        autoSaveToggle.checked = true;
+      }
+
+      // Toggle change
+      autoSaveToggle.addEventListener("change", () => {
+        localStorage.setItem(`autosave_${roomId}`, autoSaveToggle.checked);
+        if (!autoSaveToggle.checked) {
+          localStorage.removeItem(`clipboard_${roomId}`);
+        }
+      });
+
+      // Load saved text if auto-save enabled
+      window.addEventListener("load", () => {
+        if (autoSaveToggle.checked) {
+          const saved = localStorage.getItem(`clipboard_${roomId}`);
+          if (saved) textArea.value = saved;
+        }
+      });
+    </script>
+  </body>
+</html>

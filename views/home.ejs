@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ClipBoard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/ico" href="./favicon.ico" />
+
+    <style>
+      /* ---------- Base ---------- */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+          circle at 20% 20%,
+          #c8d7ff 0%,
+          #eef2ff 60%,
+          #f7f9ff 100%
+        );
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+      }
+
+      /* ---------- Top Right Login Button ---------- */
+      .login-btn {
+        position: absolute;
+        top: 32px;
+        right: 40px;
+        background: linear-gradient(135deg, #4b6bfb, #5161f3);
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 4px 18px rgba(75, 107, 251, 0.18);
+        z-index: 99;
+        transition: all 0.22s ease;
+      }
+      .login-btn:hover {
+        background: linear-gradient(135deg, #384edc, #2f3cb3);
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 6px 24px rgba(75, 107, 251, 0.24);
+      }
+      .login-btn:active {
+        transform: scale(0.96);
+      }
+      @media (max-width: 600px) {
+        .login-btn {
+          top: 12px;
+          right: 12px;
+          padding: 10px 20px;
+          font-size: 0.93rem;
+        }
+      }
+
+      /* ---------- Animated background blur circles ---------- */
+      .bg-circle {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.5;
+        animation: float 12s infinite ease-in-out alternate;
+        z-index: 0;
+      }
+      .bg-circle:nth-child(2) {
+        background: #5b6dff;
+        width: 400px;
+        height: 400px;
+        top: 10%;
+        left: 15%;
+      }
+      .bg-circle:nth-child(3) {
+        background: #9cafff;
+        width: 300px;
+        height: 300px;
+        bottom: 15%;
+        right: 15%;
+        animation-delay: 4s;
+      }
+      @keyframes float {
+        from {
+          transform: translateY(0px);
+        }
+        to {
+          transform: translateY(-30px);
+        }
+      }
+
+      /* ---------- Card ---------- */
+      .container {
+        position: relative;
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 24px;
+        padding: 30px 80px 60px 80px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(91, 109, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        transition: all 0.3s ease;
+      }
+      /* .container:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 60px rgba(91, 109, 255, 0.15);
+    } */
+
+      /* ---------- Text ---------- */
+      h1 {
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: #3340aa;
+        margin-bottom: 15px;
+        letter-spacing: 0.3px;
+      }
+      p {
+        color: #5b6b91;
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn-group {
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        background: linear-gradient(135deg, #4b6bfb, #5161f3);
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 14px 36px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 20px rgba(75, 107, 251, 0.25);
+      }
+      .btn:hover {
+        background: linear-gradient(135deg, #384edc, #2f3cb3);
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 6px 28px rgba(75, 107, 251, 0.3);
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 600px) {
+        .container {
+          padding: 40px 24px;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+        p {
+          font-size: 1rem;
+        }
+        .btn {
+          width: 100%;
+          padding: 12px 0;
+        }
+        .btn-group {
+          flex-direction: column;
+          gap: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="login-btn" onclick="location.href='./login'">Keep Notes</button>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="container">
+      <h1>ClipBoard</h1>
+      <p>A beautiful shared space for you</p>
+      <div class="btn-group">
+        <button class="btn" onclick="location.href='/new'">
+          Create New Room
+        </button>
+        <button class="btn" onclick="location.href='/connect'">
+          Join Room
+        </button>
+      </div>
+    </div>
+    <script src="/disableRightClick.js"></script>
+  </body>
+</html>

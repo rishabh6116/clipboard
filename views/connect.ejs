@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>ClipBoard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #8bc6ec 0%, #69a8df 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 16px 44px rgba(75, 107, 251, 0.09), 0 4px 12px rgba(75,107,251,.05);
+      border: 1.5px solid #e6eefc;
+      border-radius: 22px;
+      padding: 54px 46px;
+      min-width: 340px;
+      max-width: 98vw;
+      text-align: center;
+      backdrop-filter: blur(7px);
+    }
+
+    h2 {
+      font-size: 27px;
+      font-weight: 600;
+      color: #405ec4;
+      letter-spacing: -0.4px;
+      margin-bottom: 13px;
+    }
+
+    p {
+      color: #63718d;
+      font-size: 16px;
+      margin-bottom: 31px;
+    }
+
+    .code-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      background: rgba(246, 252, 255, 0.72);
+      padding: 19px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+      border: 1px solid #e0e5f7;
+      box-shadow: 0 2px 12px rgba(75,107,251,0.06);
+    }
+
+    input[type="text"] {
+      width: 48px;
+      height: 60px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 500;
+      border: 1.5px solid #d7e1ff;
+      border-radius: 10px;
+      outline: none;
+      background: #fdfcff;
+      color: #37496f;
+      box-shadow: 0 1.5px 8px rgba(75,107,251, 0.07);
+      transition: border 0.2s, box-shadow 0.21s, background 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #6e8df7;
+      box-shadow: 0 0 6px #6e8df7, 0 1.5px 12px rgba(75,107,251, 0.09);
+      background: #eef3fc;
+    }
+
+    .btn {
+      margin-top: 27px;
+      padding: 13px 34px;
+      font-size: 18px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #4b6bfb 0%, #486fed 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(75,107,251,0.10);
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: background 0.19s, transform 0.15s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #3248bd 0%, #3051d2 100%);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 8px;
+        min-width: 0;
+      }
+      .code-inputs {
+        gap: 9px;
+        padding: 11px;
+      }
+      input[type="text"] {
+        width: 35px;
+        height: 44px;
+        font-size: 19px;
+      }
+      .btn {
+        font-size: 15px;
+        padding: 9px 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Enter your code</h2>
+    <div class="code-inputs" id="codeBox">
+      <input type="text" maxlength="1" />
+      <input type="text" maxlength="1" />
+      <input type="text" maxlength="1" />
+      <input type="text" maxlength="1" />
+      <input type="text" maxlength="1" />
+      <input type="text" maxlength="1" />
+    </div>
+    <!-- <button class="btn" onclick="joinRoom()">Join Room</button> -->
+  </div>
+  <script>
+  const inputs = document.querySelectorAll('#codeBox input');
+
+  function getCode() {
+    return Array.from(inputs).map(i => i.value).join('');
+  }
+
+  function checkAndRedirect() {
+    const code = getCode();
+    if (code.length === 6) {
+      window.location.href = `/room/${code}`;
+    }
+  }
+
+  inputs.forEach((input, index) => {
+    input.addEventListener('input', () => {
+      if (input.value && index < inputs.length - 1) {
+        inputs[index + 1].focus();
+      }
+      checkAndRedirect();
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Backspace' && !input.value && index > 0) {
+        inputs[index - 1].focus();
+      }
+      setTimeout(checkAndRedirect, 0);
+    });
+  });
+</script>
+
+
+</body>
+</html>

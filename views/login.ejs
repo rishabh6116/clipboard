@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ClipBoard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 20% 20%, #c8d7ff 0%, #eef2ff 60%, #f7f9ff 100%);
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+      }
+
+      .login-btn {
+        position: absolute;
+        top: 32px;
+        right: 40px;
+        background: linear-gradient(135deg, #4b6bfb, #5161f3);
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 4px 18px rgba(75, 107, 251, 0.18);
+        z-index: 99;
+        transition: all 0.22s ease;
+      }
+
+      .login-btn:hover {
+        background: linear-gradient(135deg, #384edc, #2f3cb3);
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 6px 24px rgba(75, 107, 251, 0.24);
+      }
+
+      .login-btn:active { transform: scale(0.96); }
+
+      .bg-circle {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.5;
+        animation: float 12s infinite ease-in-out alternate;
+        z-index: 0;
+      }
+
+      .bg-circle:nth-child(2) { background: #5b6dff; width: 400px; height: 400px; top: 10%; left: 15%; }
+      .bg-circle:nth-child(3) { background: #9cafff; width: 300px; height: 300px; bottom: 15%; right: 15%; animation-delay: 4s; }
+
+      @keyframes float { from { transform: translateY(0); } to { transform: translateY(-30px); } }
+
+      .login-container {
+        background: rgba(255, 255, 255, 0.7);
+        padding: 2rem;
+        border-radius: 1.2rem;
+        width: 350px;
+        box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        animation: fadeIn 0.6s ease;
+      }
+
+      .login-container h2 { margin-bottom: 1.5rem; font-size: 1.8rem; color: #3340aa; }
+
+      .inputGroup { position: relative; margin-bottom: 1.5rem; }
+
+      .inputGroup input {
+        width: 100%;
+        padding: 1rem 1rem 0.5rem 1rem;
+        border-radius: 0.7rem;
+        border: 1px solid #ccc;
+        outline: none;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .inputGroup label {
+        position: absolute;
+        top: 12px;
+        left: 0;
+        margin-left: 10px;
+        color: #777;
+        font-size: 1rem;
+        pointer-events: none;
+        transition: 0.3s ease;
+        background: #fff;
+        padding: 0 4px;
+      }
+
+      .inputGroup input:focus ~ label,
+      .inputGroup input:not(:placeholder-shown) ~ label {
+        top: -8px;
+        font-size: 14px;
+        color: #007bff;
+      }
+
+      .inputGroup input:focus {
+        border-color: #2575fc;
+        box-shadow: 0 0 5px rgba(37, 117, 252, 0.3);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 0.9rem;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        border: none;
+        border-radius: 0.7rem;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+      }
+
+      .links { margin-top: 1rem; font-size: 0.9rem; }
+      .links a { color: #2575fc; text-decoration: none; margin: 0 5px; transition: color 0.3s ease; }
+      .links a:hover { color: #6a11cb; }
+
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+  </head>
+  <body>
+    <!-- <button class="login-btn" onclick="location.href='./login.html'">Logout</button> -->
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+
+    <div class="login-container">
+      <h2>ClipBoard</h2>
+      <form id="authForm" action="#">
+        <div class="inputGroup">
+          <input type="email" name="email" id="email" placeholder="" />
+          <label for="email">Email</label>
+        </div>
+        <div class="inputGroup">
+          <input type="password" name="password" id="password" placeholder="" />
+          <label for="password">Password</label>
+        </div>
+        <button type="submit" class="submit-btn">Sign In</button>
+        <div class="links">
+          <!-- <a href="#">Forgot Password</a> -->
+           <p>If you don't have account here then only click on SignIn button.</p>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const authForm = document.getElementById("authForm");
+
+      authForm.addEventListener("submit", function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        const password = authForm.password.value.trim();
+
+        if (password === "") {
+          // Redirect to keepnotes.html in the same folder
+          window.location.href = "/keepnotes";
+        } else {
+          alert("Invalid email or password. Please try again.");
+        }
+      });
+    </script>
+  </body>
+</html>
